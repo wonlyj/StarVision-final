@@ -1,0 +1,6 @@
+task: object_counting
+dataset: VRSBench
+primary_metrics: [exact_match_accuracy, mae, rmse]
+separate_benchmark: MME-Real-RS
+separate_benchmark_metric: official_multiple_choice_accuracy
+

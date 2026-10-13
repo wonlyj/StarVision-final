@@ -1,0 +1,8 @@
+enabled: true
+mock_mode: false
+model: tinycd
+checkpoint: weights/change_detector.pth
+device: cuda:0
+precision: fp16
+confidence_threshold: 0.5
+input_size: [256, 256]

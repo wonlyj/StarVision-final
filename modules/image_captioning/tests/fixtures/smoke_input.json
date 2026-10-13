@@ -1,0 +1,5 @@
+{
+  "image": "modules/image_captioning/tests/fixtures/scene.ppm",
+  "language": "en",
+  "style": "detailed"
+}

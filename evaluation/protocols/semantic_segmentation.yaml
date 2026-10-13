@@ -1,0 +1,8 @@
+task: semantic_segmentation
+dataset: ISPRS-POTSDAM
+whole_tile_metrics: [miou, pixel_accuracy, per_class_iou]
+isprs_metrics:
+  foreground_f1_reference: official_eroded_boundary
+  overall_accuracy_reference: uneroded_full_reference
+isprs_foreground_classes: [impervious_surface, building, low_vegetation, tree, car]
+never_merge_protocols: true

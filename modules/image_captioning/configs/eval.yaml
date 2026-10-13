@@ -1,0 +1,23 @@
+enabled: true
+mock_mode: false
+adapter_name: image_captioning
+adapter_path: modules/image_captioning/weights/lora_adapter
+language: zh
+style: detailed
+max_caption_length: 300
+device: cuda:0
+precision: fp16
+
+evaluation:
+  dataset: VRSBench
+  data_root: datasets/VRSBench
+  metrics:
+    - bleu_1
+    - bleu_2
+    - bleu_3
+    - bleu_4
+    - meteor
+    - rouge_l
+    - cider
+    - average_generated_length_words
+  protocol: evaluation/protocols/image_captioning.yaml

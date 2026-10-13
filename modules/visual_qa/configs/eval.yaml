@@ -1,0 +1,10 @@
+dataset: VRSBench
+adapter_path: modules/visual_qa/weights/lora_adapter
+metrics:
+  - exact_match
+  - normalized_accuracy
+  - exact_match_by_type
+  - normalized_accuracy_by_type
+protocol: evaluation/protocols/visual_qa.yaml
+language: zh
+batch_size: 1

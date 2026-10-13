@@ -1,0 +1,131 @@
+# ============================================
+# 星瀚智算 - 全局配置文件
+# ============================================
+
+system:
+  name: "星瀚智算"
+  version: "1.0.0"
+  device: "cuda:0"
+  precision: "fp16"         # fp32 | fp16 | int8 | int4
+  log_level: "INFO"
+
+# ──── 调度中心 ────
+orchestrator:
+  mllm_model: "Qwen/Qwen2-VL-2B-Instruct"
+  mllm_precision: "int4"    # 推理用 INT4
+  mllm_fallback_precisions: ["int8", "fp16"]
+  mllm_local_files_only: true
+  mllm_max_loaded_adapters: 1
+  max_context_length: 8192
+  mllm_max_new_tokens: 384
+  temperature: 0
+  use_mllm_response_generation: false
+  release_modules_after_task: true
+  system_prompt_path: "orchestrator/prompts/system_prompt.txt"
+
+# ──── 任务模块 ────
+modules:
+  change_detection:
+    enabled: true
+    mock_mode: false
+    model: "tinycd"              # tinycd | mcinet | changeformer_lite
+    checkpoint: "modules/change_detection/weights/change_detector.pth"
+    device: "cuda:0"
+    precision: "fp16"
+    confidence_threshold: 0.5
+    input_size: [256, 256]
+
+  change_captioning:
+    enabled: true
+    mock_mode: false
+    adapter_name: "change_captioning"
+    adapter_path: "modules/change_captioning/weights/lora_adapter"
+    language: "zh"
+    detailed: true
+    max_caption_length: 150
+
+  image_captioning:
+    enabled: true
+    mock_mode: false
+    adapter_name: "image_captioning"
+    adapter_path: "modules/image_captioning/weights/lora_adapter"
+    language: "zh"
+    style: "detailed"
+    max_caption_length: 300
+
+  visual_qa:
+    enabled: true
+    mock_mode: false
+    adapter_name: "visual_qa"
+    adapter_path: "modules/visual_qa/weights/lora_adapter"
+    language: "zh"
+    refusal_enabled: true
+    max_answer_length: 50
+
+  visual_grounding:
+    enabled: true
+    mock_mode: false
+    checkpoint: "modules/visual_grounding/weights/grounding_head.pth"
+    precision: "fp32"           # Grounding Head 当前在池化阶段使用 FP32
+    iou_threshold: 0.5
+    bbox_type: "horizontal"
+    visual_feature_dim: 1024
+    hidden_dim: 256
+    text_vocabulary_size: 4096
+    max_text_tokens: 32
+    vision_encoder:
+      type: "shared_mllm"
+      feature_dim: 1024
+      projection: "adaptive_avg_pool"
+
+  object_counting:
+    enabled: true
+    mock_mode: false
+    detector: "yolo_nano"
+    checkpoint: "modules/object_counting/weights/object_detector.pth"
+    min_confidence: 0.3
+
+  scene_classification:
+    enabled: true
+    mock_mode: false
+    backend: "shared_eo"
+    encoder_checkpoint: "modules/scene_classification/weights/eo_encoder.pth"
+    checkpoint: "modules/scene_classification/weights/scene_classifier.pth"
+    qwen_checkpoint: "modules/scene_classification/weights/qwen_scene_head.pth"
+    input_size: [256, 256]
+    device: "cuda:0"
+    precision: "bf16"
+
+  semantic_segmentation:
+    enabled: true
+    mock_mode: false
+    backend: "shared_eo"
+    encoder_checkpoint: "modules/semantic_segmentation/weights/eo_encoder.pth"
+    checkpoint: "modules/semantic_segmentation/weights/segmenter_head.pth"
+    qwen_checkpoint: "modules/semantic_segmentation/weights/qwen_segmenter_head.pth"
+    tile_size: 512
+    tile_stride: 384
+    device: "cuda:0"
+    precision: "bf16"
+
+# ──── 数据集路径（根据实际情况修改）────
+datasets:
+  levir_mci_path: "datasets/LEVIR-MCI/"
+  vrsbench_path: "datasets/VRSBench/"
+  mme_realworld_path: "datasets/MME-RealWorld/"
+  xlrs_bench_path: "datasets/XLRS-Bench/"
+  nwpu_resisc45_path: "datasets/NWPU-RESISC45/"
+  potsdam_processed_path: "datasets/POTSDAM/"
+  potsdam_prepared_path: "datasets/potsdam_manifests/"
+
+# ──── 评测 ────
+evaluation:
+  metrics:
+    change_detection: ["miou"]
+    change_captioning: ["bleu_4", "meteor", "rouge_l", "cider_d"]
+    image_captioning: ["bleu_1", "bleu_2", "bleu_3", "bleu_4", "meteor", "rouge_l", "cider", "average_generated_length_words"]
+    visual_qa: ["accuracy", "accuracy_by_type"]
+    visual_grounding: ["acc_at_0.5", "acc_at_0.7"]
+    object_counting: ["accuracy", "mae", "rmse"]
+    scene_classification: ["accuracy", "top5_accuracy", "macro_f1"]
+    semantic_segmentation: ["miou", "pixel_accuracy", "per_class_iou"]

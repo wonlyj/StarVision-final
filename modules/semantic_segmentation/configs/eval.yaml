@@ -1,0 +1,6 @@
+dataset: ISPRS Potsdam
+metrics: [miou, pixel_accuracy, per_class_iou]
+isprs_eroded_boundary_metrics: [foreground_f1, overall_accuracy]
+protocol: evaluation/protocols/semantic_segmentation.yaml
+batch_size: 8
+num_workers: 4

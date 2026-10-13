@@ -1,0 +1,24 @@
+# Controlled search order; do not run as a Cartesian product.
+fixed:
+  split_seed: 42
+  augmentation_seed: 42
+  model_architecture: "tiny_multiscale"
+
+supervised_stages:
+  learning_rate: [0.0003, 0.001, 0.003]
+  model_width: [24, 32]
+  count_loss_weight: [0.1, 0.2, 0.5]
+  batch_size: [16, 32]
+  precision: ["bf16"]
+
+distillation_stages:
+  distill_weight: [0.1, 0.25, 0.5]
+  hard_label_weight: [1.0]
+  count_loss_weight: [0.1, 0.2, 0.5]
+  batch_size: [16, 32]
+  precision: ["bf16"]
+
+replication:
+  model_seeds: [17, 42, 73]
+  top_supervised_candidates: 2
+  top_distillation_candidates: 1

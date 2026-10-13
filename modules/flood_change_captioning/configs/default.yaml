@@ -1,0 +1,22 @@
+module_name: flood_change_captioning
+mock_mode: false
+device: cuda:0
+precision: fp16
+language: zh
+detailed: true
+shared_mllm:
+  model_path: ""
+  device: cuda:0
+  precision: int4
+  local_files_only: true
+  max_loaded_adapters: 1
+vision_encoder:
+  type: shared_mllm
+  output_dim: 1024
+  projection: adaptive_avg_pool
+evidence_checkpoint: weights/evidence_head.safetensors
+lora_adapter_path: weights/lora_adapter
+thresholds_path: weights/gating_thresholds.json
+generation:
+  max_new_tokens: 192
+  max_correction_attempts: 1

@@ -1,0 +1,12 @@
+# Replace this hostname with YOUR domain, pointing to YOUR public host.
+# If using a relay, change the upstream to 127.0.0.1:19001.
+model.team.example.org {
+    request_body {
+        max_size 128KB
+    }
+    reverse_proxy 127.0.0.1:9001 {
+        transport http {
+            response_header_timeout 115s
+        }
+    }
+}

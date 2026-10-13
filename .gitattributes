@@ -1,0 +1,3 @@
+# Preserve the exact deployed bytes, including existing LF/CRLF differences.
+# Registration SHA-256 manifests describe these bytes.
+* -text

@@ -1,0 +1,13 @@
+# Object-counting evaluation defaults.
+dataset: "VRSBench"
+split: "val"
+batch_size: 1
+num_workers: 4
+metrics:
+  - "exact_match_accuracy"
+  - "mae"
+  - "rmse"
+separate_benchmark: "MME-Real-RS"
+protocol: "evaluation/protocols/object_counting.yaml"
+min_confidence: 0.3
+output_dir: "modules/object_counting/outputs"

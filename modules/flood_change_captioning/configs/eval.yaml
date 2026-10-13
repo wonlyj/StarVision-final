@@ -1,0 +1,9 @@
+aggregation: source_balanced
+exclude_empty_labels_from_macro: true
+safety:
+  forbidden_claim_rate_max: 0.0
+  construction_mention_rate_max: 0.0
+  false_flood_description_rate_max: 0.0
+diversity:
+  exact_duplicate_rate_max: 0.05
+  max_template_cluster_share: 0.10

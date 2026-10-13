@@ -1,0 +1,32 @@
+/** 用户提供的本地首页图标素材副本，供 Vite 静态打包。 */
+const source = '/local-assets';
+
+export const localAssets = {
+  logo: `${source}/logo.png`,
+  resource: `${source}/resource.png`,
+  newTask: `${source}/new-task.png`,
+  shortcutChangeDetection: `${source}/shortcut-change-detection.svg`,
+  shortcutChangeCaptioning: `${source}/shortcut-change-captioning.svg`,
+  shortcutImageCaptioning: `${source}/shortcut-image-captioning.svg`,
+  shortcutVisualQa: `${source}/shortcut-visual-qa.svg`,
+  shortcutVisualGrounding: `${source}/shortcut-visual-grounding.svg`,
+  shortcutObjectCounting: `${source}/shortcut-object-counting.svg`,
+  shortcutSceneClassification: `${source}/shortcut-scene-classification.svg`,
+  shortcutSemanticSegmentation: `${source}/shortcut-semantic-segmentation.svg`,
+  heroSatellite: `${source}/hero-satellite.png`,
+  topography: `${source}/topography.png`,
+  target: `${source}/target.png`,
+  cardChange: `${source}/card-change.png`,
+  cardVqa: `${source}/card-vqa.png`,
+  cardCount: `${source}/card-count.png`,
+  composerUpload: `${source}/composer-upload.png`,
+  composerModel: `${source}/composer-model.png`,
+  composerSend: `${source}/composer-send.png`,
+  rightBackground: `${source}/right-background.png`,
+  uploadIcon: `${source}/upload-icon.png`,
+  evidenceCardBackground: `${source}/evidence-card-background.png`,
+  currentStep: `${source}/current-step.png`,
+  info: `${source}/info.png`,
+  statusDot: `${source}/status-dot.png`,
+  workspace: `${source}/workspace.png`,
+} as const;

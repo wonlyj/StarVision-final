@@ -1,0 +1,330 @@
+{
+  "schema_version": "starvision-artifact-inventory/v1",
+  "root": "<STARVISION_ROOT>",
+  "file_count": 40,
+  "total_bytes": 5188109195,
+  "total_tensor_parameters": 2389832140,
+  "warning": "Total tensor parameters sums stored tensors across the base and all task artifacts; shared tensors and optimizer states are de-duplicated only within each torch file.",
+  "files": [
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/README.md",
+      "bytes": 17392,
+      "sha256": "74fbe869df708593087ae2ee66a6605d33fc2025937644721dc1360963d037f4",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/chat_template.json",
+      "bytes": 1050,
+      "sha256": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/config.json",
+      "bytes": 1196,
+      "sha256": "422adefa19e62dd175961cec85bc0400344fe5bf9b22bd1182e05aaae78556e0",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/configuration.json",
+      "bytes": 76,
+      "sha256": "7f5e4dab8f262b1731914cb110764c86dbfc0459a136de7cc3ae4ae375edc828",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/generation_config.json",
+      "bytes": 272,
+      "sha256": "d2864bf1edea5863d331edfff48106b586a366f5a2c41aa77731fadc53aa25d2",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/model-00001-of-00002.safetensors",
+      "bytes": 3988609112,
+      "sha256": "994ac2b03f97de8bc647d0fe5eba2e4b632b3e28dc03574c29bdfc36cf47e1b9",
+      "tensor_parameters": 1994267648,
+      "parameter_count_method": "safetensors metadata",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/model-00002-of-00002.safetensors",
+      "bytes": 429441656,
+      "sha256": "92540d8353c8d226a589a3b179bdb33851c970ee2cc2ac7ba035f79425e7b833",
+      "tensor_parameters": 214717952,
+      "parameter_count_method": "safetensors metadata",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/model.safetensors.index.json",
+      "bytes": 56411,
+      "sha256": "260ab9fa1418d6d6ab79daa1d9da2c47264f3b72edb4630fc799077ac67d27c6",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/preprocessor_config.json",
+      "bytes": 347,
+      "sha256": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/tokenizer.json",
+      "bytes": 7029741,
+      "sha256": "cb63a0a23eef3d5b01063a9880a1925a65aaf4d1591d519910ee3527852950a0",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/tokenizer_config.json",
+      "bytes": 4190,
+      "sha256": "ff5c4fd898fe8c39591eb70e5d39d2782802d4204d6ae9ba1223252f354842a0",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "models/Qwen2-VL-2B-Instruct/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_captioning/weights/lora_adapter/adapter_config.json",
+      "bytes": 1138,
+      "sha256": "ebc6ecab9972736df327abe5d93bf32f51e2a3725ea119abfd8e5074eae3cd3e",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_captioning/weights/lora_adapter/adapter_model.safetensors",
+      "bytes": 34898512,
+      "sha256": "19210bcae586431aa7e1cefeb60160cd26843ab6d5450ba6f266b3e8e935289c",
+      "tensor_parameters": 8716288,
+      "parameter_count_method": "safetensors metadata",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_captioning/weights/lora_adapter/processor_config.json",
+      "bytes": 1318,
+      "sha256": "84a92b329dd5df04004b593c1e0d58a95f9183fb7b7af70492f51c0e820bc98f",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_captioning/weights/lora_adapter/tokenizer.json",
+      "bytes": 11420535,
+      "sha256": "0a6b5459bd4716ef5d73d00b1b9c96e27b74bc718eabb71e5c8e6c36d29f2eff",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_captioning/weights/lora_adapter/tokenizer_config.json",
+      "bytes": 791,
+      "sha256": "f2359392f9c16263adcd3a8a068b61891afa1c975854c7d109e721c1d9c7ff70",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/change_detection/weights/change_detector.pth",
+      "bytes": 197693,
+      "sha256": "445641841d0dfa504e05bcc6ab96ee2d5f17cea1e6083b190f49434785ed6ede",
+      "tensor_parameters": null,
+      "parameter_count_method": "not attempted",
+      "parameter_count_error": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL numpy._core.multiarray._reconstruct was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy._core.multiarray._reconstruct])` or the `torch.serialization.safe_globals([numpy._core.multiarray._reconstruct])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/README.md",
+      "bytes": 5208,
+      "sha256": "33e44c877c23ba8fd3f796b0b44123b9752496b257cdaa0c94e044b26b5ce144",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/adapter_config.json",
+      "bytes": 1107,
+      "sha256": "48f50823951008c19f4e7e5bd99183d9e15bc091ef23d2a4c0c211b38cc2387c",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/adapter_model.safetensors",
+      "bytes": 295494816,
+      "sha256": "3aaf73d22d04af79fb04c537c467b329919868538b3e1e8560cbc7449a532b23",
+      "tensor_parameters": 73859072,
+      "parameter_count_method": "safetensors metadata",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/chat_template.jinja",
+      "bytes": 1017,
+      "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/processor_config.json",
+      "bytes": 1259,
+      "sha256": "edb8dd5001f02dd3a488fd63d664fcdc5514c4a93962bf1be534a0acf6e2c714",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/tokenizer.json",
+      "bytes": 11420534,
+      "sha256": "312c03cb421e18f41c20c3e35f3302479a3a8f8b1f06779fd900326a0d32c22f",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/image_captioning/weights/lora_adapter/tokenizer_config.json",
+      "bytes": 759,
+      "sha256": "b55bdcc578fbc97197c95f25f5c7ce6f9f553e827483a8d81c82cec1c7df0fb2",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/object_counting/weights/object_detector.pth",
+      "bytes": 28840968,
+      "sha256": "da05d710e5e0b523bf51257aa140f4a1ab6578259e41acc013cb503f63840776",
+      "tensor_parameters": 7192780,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/scene_classification/weights/eo_encoder.pth",
+      "bytes": 13424913,
+      "sha256": "db0d11168302e3796f2f8af6653aa35f6b528649bd4b52b8bb9d300c629c78f3",
+      "tensor_parameters": 3319392,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/scene_classification/weights/scene_classifier.pth",
+      "bytes": 53741,
+      "sha256": "194192f17e4ac2f6345650a15c4645b2d7e6aaf1e3df290c5fb3dafb826d0a15",
+      "tensor_parameters": 11565,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/semantic_segmentation/weights/eo_encoder.pth",
+      "bytes": 13424913,
+      "sha256": "0f12d3f8cc26fdaad13d8229f7bd3d28d1e346c7ccb6bb0efeba642833df65f3",
+      "tensor_parameters": 3319392,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/semantic_segmentation/weights/segmenter_head.pth",
+      "bytes": 731213,
+      "sha256": "4ef1090fcdc82dfefc0d72238ef47a29f3cc91c273cba8be3fda5ec1856b3ef2",
+      "tensor_parameters": 181127,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_grounding/weights/grounding_head.pth",
+      "bytes": 41642520,
+      "sha256": "ffe3a6d662a775e0bedeaa6360a24381d6276e6a1f2968e2bf4de22808e8df17",
+      "tensor_parameters": 10387852,
+      "parameter_count_method": "torch weights_only load",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/README.md",
+      "bytes": 5262,
+      "sha256": "cd1ea27526dab2b55996d618ad02164b83f4c9b03f0f60d2923b56f5bcea22bf",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/adapter_config.json",
+      "bytes": 1134,
+      "sha256": "d07087ebe02edc6c7c2c2b4458938e9225e91f579e90de77789a96d45cc4b3a0",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/adapter_model.safetensors",
+      "bytes": 295494816,
+      "sha256": "4ccb07719df1d5b0647f30dcf7d240da25581c66b685f60da27142b2c268b93a",
+      "tensor_parameters": 73859072,
+      "parameter_count_method": "safetensors metadata",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/chat_template.jinja",
+      "bytes": 1017,
+      "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/processor_config.json",
+      "bytes": 1259,
+      "sha256": "edb8dd5001f02dd3a488fd63d664fcdc5514c4a93962bf1be534a0acf6e2c714",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/tokenizer.json",
+      "bytes": 11420535,
+      "sha256": "0a6b5459bd4716ef5d73d00b1b9c96e27b74bc718eabb71e5c8e6c36d29f2eff",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    },
+    {
+      "path": "modules/visual_qa/weights/lora_adapter/tokenizer_config.json",
+      "bytes": 759,
+      "sha256": "221e7c0ee9227307ab4f807b66e1ad6d667e7cc07cd20ade8b51323aabf7a17e",
+      "tensor_parameters": null,
+      "parameter_count_method": "not a recognized tensor container",
+      "parameter_count_error": null
+    }
+  ]
+}

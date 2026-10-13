@@ -1,0 +1,36 @@
+enabled: true
+mock_mode: false
+adapter_name: image_captioning
+adapter_path: weights/lora_adapter
+language: zh
+style: detailed
+max_caption_length: 300
+device: cuda:0
+precision: fp16
+
+training:
+  dataset: VRSBench
+  data_root: datasets/VRSBench
+  annotation_file: VRSBench_train.json
+  prepared_output: outputs/image_captioning/train.jsonl
+  output_dir: modules/image_captioning/weights/lora_adapter
+  base_model: models/Qwen2-VL-2B-Instruct
+  lora_r: 64
+  lora_alpha: 128
+  lora_target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  epochs: 3
+  batch_size: 4
+  learning_rate: 0.0002
+  gradient_accumulation_steps: 1
+  max_steps: -1
+  use_4bit: false
+
+data:
+  vrsbench_path: datasets/VRSBench

@@ -1,0 +1,102 @@
+# 星瀚智算 — StarVision
+# 面向太空计算的多模态遥感智能解译系统
+# 赛题: XH-202603
+
+# ──── Python ────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+
+# ──── 虚拟环境 ────
+venv/
+env/
+.venv/
+
+# ──── 模型权重（不进入仓库）────
+models/Qwen2-VL-2B-Instruct/
+modules/*/weights/*
+!modules/*/weights/.gitkeep
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.hdf5
+*.onnx
+
+# ──── 数据集 ────
+datasets/
+data/
+
+# ──── 训练输出 ────
+outputs/
+runs/
+wandb/
+checkpoints/
+.evaluation-artifacts/
+*.log
+
+# ──── 环境变量 ────
+.env
+.env.local
+
+# ──── IDE ────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ──── 操作系统 ────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ──── 临时文件 ────
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ──── Claude Code ────
+.claude/
+AGENTS.md
+
+# ──── 其他 AI 工具 ────
+.codex/
+.agents/
+.pytest_cache/
+.pytest-tmp/
+backend/runtime-data/
+.miniforge/
+.conda/
+
+# ──── 下载脚本 ────
+download_model.py
+
+# ──── Jupyter ────
+.ipynb_checkpoints/
+
+# Local competition questions, diagnostic images, and delivery archives.
+.tmp/
+competition_api/validation/
+competition_api/deploy/*.tar.gz
+competition_api/deploy/*.tar.gz.sha256
+competition_api/freeze/output/
+evaluation/evidence/
+evaluation/logs/
+evaluation/results/
+evaluation/manifests/
+frontend/dist/
+.env.*
+!.env.example
+service.env
+*.key
+*.pem
+.ssh/
+完整项目文件清单.json
+完整项目SHA256SUMS.txt
+PACKAGE_MANIFEST.json
+SHA256SUMS.txt

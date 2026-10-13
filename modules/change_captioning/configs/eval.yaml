@@ -1,0 +1,15 @@
+# Change-captioning evaluation defaults.
+dataset: "LEVIR-MCI"
+data_root: "datasets/LEVIR-MCI"
+adapter_path: "weights/lora_adapter"
+language: "en"
+metrics:
+  - "bleu_1"
+  - "bleu_2"
+  - "bleu_3"
+  - "bleu_4"
+  - "meteor"
+  - "rouge_l"
+  - "cider_d"
+auxiliary_metrics: [change_presence_accuracy, change_object_micro_f1, change_direction_micro_f1]
+protocol: "evaluation/protocols/change_captioning.yaml"

@@ -1,0 +1,4 @@
+task: visual_grounding
+dataset: VRSBench
+box_type: horizontal
+primary_metrics: [acc_at_0_5, acc_at_0_7]

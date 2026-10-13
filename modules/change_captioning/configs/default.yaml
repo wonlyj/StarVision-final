@@ -1,0 +1,7 @@
+enabled: true
+mock_mode: false
+adapter_name: change_captioning
+adapter_path: weights/lora_adapter
+language: zh
+detailed: true
+max_caption_length: 150

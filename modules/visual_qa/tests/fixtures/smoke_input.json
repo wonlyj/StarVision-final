@@ -1,0 +1,5 @@
+{
+  "image": "modules/visual_qa/tests/fixtures/scene.png",
+  "question": "图中有什么？",
+  "language": "zh"
+}

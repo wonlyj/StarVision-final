@@ -1,0 +1,24 @@
+device: cuda:0
+precision: bf16
+backend: shared_eo
+encoder_architecture: segformer_b0
+encoder_width: 32
+pretrained_encoder_path: null
+qwen_model_path: null
+qwen_feature_dim: 1024
+qwen_feature_cache: null
+encoder_train_mode: full
+decoder_channels: 64
+crop_size: 512
+data:
+  processed_root: datasets/POTSDAM
+  prepared_root: datasets/potsdam_manifests
+training:
+  output_dir: modules/semantic_segmentation/outputs
+  epochs: 50
+  batch_size: 8
+  num_workers: 4
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  dice_weight: 0.5
+  seed: 42

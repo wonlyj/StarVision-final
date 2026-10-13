@@ -1,0 +1,23 @@
+device: cuda:0
+precision: bf16
+backend: shared_eo
+input_size: [256, 256]
+encoder_architecture: segformer_b0
+encoder_width: 32
+pretrained_encoder_path: null
+qwen_model_path: null
+qwen_feature_dim: 1024
+qwen_feature_cache: null
+encoder_train_mode: full
+data:
+  nwpu_path: datasets/NWPU-RESISC45
+training:
+  manifest_dir: datasets/manifests/scene_classification
+  output_dir: modules/scene_classification/outputs
+  epochs: 30
+  batch_size: 64
+  num_workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  seed: 42
+  split_seed: 3407

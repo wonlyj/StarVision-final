@@ -1,0 +1,12 @@
+task: change_detection
+dataset: LEVIR-MCI
+active_protocol:
+  id: starvision_binary_change_v1
+  classes: [background, change]
+  reference_mapping: {background: background, road: change, building: change}
+  metrics: [miou, pixel_accuracy, per_class_iou, per_class_precision, per_class_recall, per_class_f1, confusion_matrix]
+  official_paper_protocol_match: false
+paper_protocol_future_extension:
+  classes: [background, road, building]
+  metrics: [miou, per_class_iou]
+reporting_rule: disclose_binary_protocol_and_never_rename_as_paper_three_class_result

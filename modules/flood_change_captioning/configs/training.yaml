@@ -1,0 +1,16 @@
+seeds: [17, 42, 73]
+capacity_candidates: [128, 192, 256]
+learning_rate_candidates: [0.00005, 0.0001, 0.0002]
+final_lora:
+  rank: 32
+  target: attention_only
+  gold_evidence_ratio: 0.5
+resume:
+  require_identity_hashes: true
+parameter_budget:
+  temporal_adapter_max: 10000000
+data_preflight:
+  min_train_total: 2000
+  per_source:
+    EBD: {train: 300, eval: 100}
+    xBD: {train: 150, eval: 50}

@@ -1,0 +1,4 @@
+{
+  "image_t1": "modules/change_captioning/tests/fixtures/before.ppm",
+  "image_t2": "modules/change_captioning/tests/fixtures/after.ppm"
+}

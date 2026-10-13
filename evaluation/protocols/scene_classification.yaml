@@ -1,0 +1,7 @@
+task: scene_classification
+dataset: NWPU-RESISC45
+primary_metrics: [overall_accuracy, confusion_matrix]
+strict_paper_protocol:
+  independent_repeats: 10
+  aggregate: [mean, sample_standard_deviation]
+

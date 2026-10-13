@@ -1,0 +1,4 @@
+task: change_captioning
+dataset: LEVIR-MCI
+primary_metrics: [bleu_1, bleu_2, bleu_3, bleu_4, meteor, rouge_l, cider_d]
+offline_only: true

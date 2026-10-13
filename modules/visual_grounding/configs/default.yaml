@@ -1,0 +1,64 @@
+# Visual-grounding module defaults.
+enabled: true
+mock_mode: false
+device: "cuda:0"
+precision: "bf16"
+
+checkpoint: "weights/grounding_head.pth"
+bbox_type: "horizontal"
+visual_feature_dim: 1024
+hidden_dim: 320
+text_vocabulary_size: 4096
+text_vocabulary_min_frequency: 1
+max_text_tokens: 32
+architecture_version: "v2"
+text_encoder_layers: 2
+cross_attention_layers: 2
+attention_heads: 8
+refinement_stages: 2
+dropout: 0.1
+
+vision_encoder:
+  type: "shared_mllm"
+  feature_dim: 1024
+  projection: "adaptive_avg_pool"
+
+data:
+  dataset_path: "datasets/VRSBench"
+  train_annotations: "Annotations_train"
+  val_annotations: "Annotations_val"
+  dev_ratio: 0.1
+  split_seed: 42
+  augmentation_seed: 42
+
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.05
+  epochs: 100
+  num_workers: 4
+  seed: 42
+  gradient_clip_norm: 1.0
+  warmup_ratio: 0.05
+  early_stopping_patience: 15
+  checkpoint_top_k: 3
+  output_dir: "modules/visual_grounding/outputs/vrsbench_round2"
+  loss:
+    bbox_weight: 5.0
+    giou_weight: 2.0
+    iou_weight: 1.0
+    uniqueness_weight: 0.5
+    center_weight: 1.0
+    region_weight: 1.0
+    ranking_weight: 0.5
+    auxiliary_bbox_weight: 0.5
+    small_object_weight: 2.0
+    small_object_area_threshold: 0.01
+    ranking_margin: 0.5
+
+augmentation:
+  mode: "offline"
+  sample_ratio: 0.5
+  transforms:
+    - "photometric"
+    - "scale_125"

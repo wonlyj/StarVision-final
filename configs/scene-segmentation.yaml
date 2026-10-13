@@ -1,0 +1,42 @@
+# Explicit overlay for the two approved P0 Route-B modules.
+modules:
+  scene_classification:
+    enabled: true
+    mock_mode: false
+    backend: "shared_eo"       # shared_eo (Route B) | qwen_tokens (Route A)
+    encoder_checkpoint: "modules/scene_classification/weights/eo_encoder.pth"
+    checkpoint: "modules/scene_classification/weights/scene_classifier.pth"
+    qwen_checkpoint: "modules/scene_classification/weights/qwen_scene_head.pth"
+    vision_encoder:
+      type: "shared_mllm"
+      output_dim: 1024
+      projection: "adaptive_avg_pool"
+    input_size: [256, 256]
+    device: "cuda:0"
+    precision: "fp16"
+
+  semantic_segmentation:
+    enabled: true
+    mock_mode: false
+    backend: "shared_eo"       # Route B is the final fine-boundary mainline
+    encoder_checkpoint: "modules/semantic_segmentation/weights/eo_encoder.pth"
+    checkpoint: "modules/semantic_segmentation/weights/segmenter_head.pth"
+    qwen_checkpoint: "modules/semantic_segmentation/weights/qwen_segmenter_head.pth"
+    vision_encoder:
+      type: "shared_mllm"
+      output_dim: 1024
+      projection: "adaptive_avg_pool"
+    tile_size: 512
+    tile_stride: 384
+    device: "cuda:0"
+    precision: "fp16"
+
+datasets:
+  nwpu_resisc45_path: "datasets/NWPU-RESISC45/"
+  potsdam_processed_path: "datasets/POTSDAM/"
+  potsdam_prepared_path: "datasets/potsdam_manifests/"
+
+evaluation:
+  metrics:
+    scene_classification: ["accuracy", "top5_accuracy"]
+    semantic_segmentation: ["miou", "pixel_accuracy", "per_class_iou"]

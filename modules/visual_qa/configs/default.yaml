@@ -1,0 +1,33 @@
+enabled: true
+mock_mode: false
+adapter_name: visual_qa
+adapter_path: weights/lora_adapter
+language: zh
+refusal_enabled: true
+max_answer_length: 50
+device: cuda:0
+precision: fp16
+
+training:
+  dataset: VRSBench
+  output_dir: modules/visual_qa/weights/lora_adapter
+  prepared_output: outputs/visual_qa/train.jsonl
+  base_model: Qwen/Qwen2-VL-2B-Instruct
+  lora_r: 64
+  lora_alpha: 128
+  lora_target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  epochs: 3
+  batch_size: 4
+  learning_rate: 0.0002
+  gradient_accumulation_steps: 1
+
+data:
+  vrsbench_path: datasets/VRSBench
+  mme_realworld_path: datasets/MME-Real-RS

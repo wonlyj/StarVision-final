@@ -1,0 +1,117 @@
+schema_version: starvision-training-search/v1
+policy:
+  search_method: staged_explicit_candidates
+  test_set_for_selection: false
+  require_fresh_output_root_per_candidate: true
+  record_fields: [code_identity, manifest_sha256, base_or_teacher_identity, seed, command, best_epoch, selection_metric, artifact_sha256]
+
+modules:
+  change_detection:
+    selection_metric: validation_change_iou_then_miou
+    fixed: {architecture: tinycd_lite, task: binary_change, paired_augmentation: true}
+    stages:
+      - name: objective
+        candidates:
+          - {learning_rate: 0.0003, loss_type: ce_dice, change_class_weight: 4, dice_weight: 0.7}
+          - {learning_rate: 0.0003, loss_type: focal_dice, change_class_weight: 4, dice_weight: 0.7}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+  change_captioning:
+    selection_metric: validation_cider_d
+    fixed: {epochs: 3, batch_size: 1, gradient_accumulation_steps: 8, generation_language: fixed}
+    stages:
+      - name: adapter_capacity
+        candidates:
+          - {lora_rank: 16, lora_alpha: 32, target_modules: attention_only, learning_rate: 0.0001}
+          - {lora_rank: 32, lora_alpha: 64, target_modules: attention_only, learning_rate: 0.0001}
+          - {lora_rank: 32, lora_alpha: 64, target_modules: attention_and_mlp, learning_rate: 0.0001}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+  image_captioning:
+    selection_metric: validation_cider
+    fixed: {epochs: 3, batch_size: 4, lora_alpha_ratio: 2, dataset_split: locked_vrsbench}
+    stages:
+      - name: optimization
+        candidates:
+          - {lora_rank: 32, learning_rate: 0.0001}
+          - {lora_rank: 64, learning_rate: 0.0002}
+          - {lora_rank: 64, learning_rate: 0.0001}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+  visual_qa:
+    selection_metric: validation_macro_normalized_accuracy_by_question_type
+    fixed: {epochs: 3, batch_size: 4, lora_rank: 64, lora_alpha: 128}
+    stages:
+      - name: data_strategy
+        candidates:
+          - {sampling: clean_only, augmentation: none, learning_rate: 0.0002}
+          - {sampling: clean_weak_rebalance_v1, augmentation: weak, learning_rate: 0.0002}
+          - {sampling: clean_weak_rebalance_v1, augmentation: weak, learning_rate: 0.0001}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+  visual_grounding:
+    selection_metric: validation_acc_at_0_5_then_acc_at_0_7
+    fixed: {box_type: horizontal, early_stopping: true, save_top_k: 3}
+    stages:
+      - name: objective
+        candidates:
+          - {learning_rate: 0.0001, bbox_loss_weight: 1.0, giou_loss_weight: 1.0, ranking_loss_weight: 0.0}
+          - {learning_rate: 0.0001, bbox_loss_weight: 1.0, giou_loss_weight: 2.0, ranking_loss_weight: 0.2}
+          - {learning_rate: 0.00005, bbox_loss_weight: 1.0, giou_loss_weight: 2.0, ranking_loss_weight: 0.2}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 3407}]
+
+  object_counting:
+    selection_metric: validation_mae_then_exact_match
+    search_order: [student_baseline, distillation_weight, seeds]
+    stages:
+      - name: student_baseline
+        candidates:
+          - {learning_rate: 0.0002, width_multiplier: 0.75, count_loss: smooth_l1, batch_size: 8}
+          - {learning_rate: 0.0001, width_multiplier: 1.0, count_loss: smooth_l1, batch_size: 8}
+          - {learning_rate: 0.0001, width_multiplier: 1.0, count_loss: poisson, batch_size: 8}
+      - name: distillation_weight
+        candidates: [{distill_alpha: 0.1}, {distill_alpha: 0.3}, {distill_alpha: 0.5}]
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+  scene_classification:
+    selection_metric: validation_overall_accuracy
+    fixed: {architecture: mit_b0, epochs: 30, batch_size: 64, optimizer: adamw, weight_decay: 0.01}
+    stages:
+      - name: learning_rate
+        candidates: [{learning_rate: 0.0001}, {learning_rate: 0.0003}, {learning_rate: 0.0005}]
+      - name: model_seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+      - name: strict_paper_repeats
+        candidates: [{split_repeat: 1}, {split_repeat: 2}, {split_repeat: 3}, {split_repeat: 4}, {split_repeat: 5}, {split_repeat: 6}, {split_repeat: 7}, {split_repeat: 8}, {split_repeat: 9}, {split_repeat: 10}]
+
+  semantic_segmentation:
+    selection_metric: validation_whole_tile_miou
+    fixed: {architecture: mit_b0, crop_size: 512, epochs: 50, batch_size: 8, optimizer: adamw, weight_decay: 0.01, evaluation_tile: 512, evaluation_stride: 384}
+    stages:
+      - name: optimization_and_loss
+        candidates:
+          - {learning_rate: 0.0001, dice_weight: 0.5}
+          - {learning_rate: 0.0002, dice_weight: 0.5}
+          - {learning_rate: 0.0002, dice_weight: 1.0}
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+
+
+  flood_change_captioning:
+    selection_metric: validation_evidence_score_then_caption_metrics
+    fixed: {epochs: 3, paired_input: true, answer_only_loss: true, lora_rank: 32, lora_alpha: 64, lora_target_modules: attention_only}
+    stages:
+      - name: evidence_head_capacity
+        candidates: [{hidden_dim: 128}, {hidden_dim: 192}, {hidden_dim: 256}]
+      - name: evidence_head_learning_rate
+        candidates: [{learning_rate: 0.0001}, {learning_rate: 0.0002}, {learning_rate: 0.00005}]
+      - name: seeds
+        candidates: [{seed: 17}, {seed: 42}, {seed: 73}]
+      - name: generation_adapter
+        candidates: [{learning_rate: 0.0001, lora_rank: 32, lora_alpha: 64, target_modules: attention_only}]

@@ -1,0 +1,6 @@
+dataset: NWPU-RESISC45
+metrics: [overall_accuracy, confusion_matrix]
+strict_paper_repeats: 10
+protocol: evaluation/protocols/scene_classification.yaml
+batch_size: 64
+num_workers: 4

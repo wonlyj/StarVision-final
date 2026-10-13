@@ -1,0 +1,4 @@
+task: image_captioning
+dataset: VRSBench
+primary_metrics: [bleu_1, bleu_2, bleu_3, bleu_4, meteor, rouge_l, cider, average_generated_length_words]
+offline_only: true

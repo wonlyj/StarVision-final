@@ -1,0 +1,8 @@
+# Dedicated inference configuration; does not modify the visual-system defaults.
+orchestrator:
+  mllm_max_loaded_adapters: 2
+  mllm_local_files_only: true
+competition:
+  # Maximum pixels per image for constrained text inference (preserve aspect).
+  # Grounding retains original coordinates and uses its existing encoder.
+  max_image_pixels: 802816

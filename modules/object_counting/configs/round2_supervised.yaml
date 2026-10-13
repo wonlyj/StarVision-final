@@ -1,0 +1,22 @@
+# Round-2 supervised recipe. Loaded on top of default.yaml.
+model_architecture: "tiny_multiscale"
+model_width: 24
+precision: "bf16"
+
+training:
+  seed: 42
+  split_seed: 42
+  augmentation_seed: 42
+  dev_fraction: 0.1
+  epochs: 120
+  warmup_epochs: 5
+  min_epochs: 30
+  early_stopping_patience: 15
+  class_balanced_sampling: true
+  validation_negative_classes_per_image: 3
+  loss:
+    count_loss_weight: 0.2
+
+teacher:
+  enabled: false
+  pseudo_manifest: null
