@@ -1,0 +1,21 @@
+# Edit User, WorkingDirectory, EnvironmentFile, and ExecStart before installing.
+[Unit]
+Description=StarVision competition model API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=starvision
+WorkingDirectory=/srv/StarVision
+EnvironmentFile=/etc/starvision-eval.env
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+ExecStart=/srv/StarVision/.venv/bin/python -m competition_api serve --package /srv/datasets/dev100-images --config /srv/StarVision/configs/competition-api.yaml
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=130
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
